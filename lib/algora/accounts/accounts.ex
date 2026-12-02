@@ -593,11 +593,11 @@ defmodule Algora.Accounts do
 
     last_bounty_query =
       from(b in Bounty,
-        join: c in assoc(b, :creator),
-        where: c.id in ^Enum.map(contexts, & &1.id),
+        join: owner in assoc(b, :owner),
+        where: b.creator_id in ^Enum.map(contexts, & &1.id),
         order_by: [desc: b.inserted_at],
         limit: 1,
-        select_merge: %{creator: c}
+        select_merge: %{owner: owner}
       )
 
     new_context =

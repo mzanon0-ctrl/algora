@@ -9,6 +9,20 @@ defmodule Algora.AccountsTest do
   alias Algora.Repo
   alias Algora.Workspace.Repository
 
+  describe "last_context/1" do
+    test "infers and saves the owner's handle when a member created an organization's bounty" do
+      creator = insert!(:user)
+      owner = insert!(:organization)
+      insert!(:member, user: creator, org: owner)
+      repository = insert!(:repository, user_id: owner.id)
+      ticket = insert!(:ticket, repository_id: repository.id)
+      insert!(:bounty, creator_id: creator.id, owner_id: owner.id, ticket_id: ticket.id)
+
+      assert Accounts.last_context(creator) == owner.handle
+      assert Repo.reload!(creator).last_context == owner.handle
+    end
+  end
+
   describe "register_github_user/5" do
     setup do
       # Sample GitHub info that would come from OAuth
