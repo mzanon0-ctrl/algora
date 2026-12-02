@@ -203,8 +203,16 @@ defmodule AlgoraWeb.User.TransactionsLive do
               Manage payout settings
             </.button>
           <% else %>
-            <.button phx-click="show_create_payout_drawer">
-              Create payout account
+            <.button
+              id="create-payout-account"
+              type="button"
+              class="group"
+              disabled={!connected?(@socket)}
+              phx-hook="DisableWhenDisconnected"
+              phx-click="show_create_payout_drawer"
+            >
+              <span class="group-disabled:hidden">Create payout account</span>
+              <span class="hidden group-disabled:inline">Connecting to payout setup…</span>
             </.button>
           <% end %>
         </div>

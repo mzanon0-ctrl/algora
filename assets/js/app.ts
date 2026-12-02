@@ -379,6 +379,14 @@ function stripHomeCandidateSwipeClasses(el: HTMLElement) {
 }
 
 const Hooks = {
+  DisableWhenDisconnected: {
+    disconnected() {
+      this.el.disabled = true;
+    },
+    reconnected() {
+      this.el.disabled = false;
+    },
+  },
   Capture: {
     mounted() {
       const token = this.el.getAttribute("data-token");
